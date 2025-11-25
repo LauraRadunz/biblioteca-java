@@ -9,6 +9,7 @@ import br.edu.ifpr.biblioteca.model.Cliente;
 
 public class ClienteDAO {
 
+    // Verifica se existe um cliente com o código de cliente enviado
     public static boolean verificarClienteExistente(int idCliente) throws SQLException {
         String sql = "SELECT EXISTS (SELECT 1 FROM Cliente WHERE idCliente = ?)";
 
@@ -24,6 +25,7 @@ public class ClienteDAO {
         return false;
     }
 
+    // Cadastra um cliente no banco de dados
     public static void cadastrarClienteDAO(Cliente c) throws SQLException {
         String sql = "INSERT INTO Cliente (nome, telefone, cpf) VALUES (?,?,?)";
 
@@ -36,6 +38,7 @@ public class ClienteDAO {
         }
     }
 
+    // Lista os clientes - pra mostrar na tabela na aba de clientes
     public static ArrayList<Cliente> listarClientesDAO() throws SQLException {
         ArrayList<Cliente> lista = new ArrayList<>();
         String sql = "SELECT * FROM Cliente";
@@ -56,6 +59,7 @@ public class ClienteDAO {
         return lista;
     }
 
+    // Busca um cliente pelo código
     public static Cliente buscarClienteDAO(int codigo) throws SQLException {
         String sql = "SELECT * FROM Cliente WHERE idCliente = ?";
 
@@ -76,6 +80,7 @@ public class ClienteDAO {
         return null; 
     }
 
+    // Remove um cliente pelo código no banco de dados
     public static boolean removerClienteDAO(int codigo) throws SQLException {
         String sql = "DELETE FROM Cliente WHERE idCliente = ?";
 
