@@ -9,6 +9,7 @@ import br.edu.ifpr.biblioteca.model.Livro;
 
 public class LivroDAO {
 
+    // Verifica se existe um livro com um código específico
     public static boolean verificarLivroExistente(int idLivro) throws SQLException {
         String sql = "SELECT EXISTS (SELECT 1 FROM Livro WHERE idLivro = ?)";
 
@@ -24,6 +25,7 @@ public class LivroDAO {
         return false;
     }
 
+    // Cadastra um livro no banco de dados
     public static void inserirLivro(Livro livro) throws SQLException {
         String sqlLivro = "INSERT INTO Livro(nome,ano,autor,total,emprestados) VALUES(?,?,?,?,?)";
 
@@ -41,6 +43,7 @@ public class LivroDAO {
         }
     }
 
+    // Retorna um array list de livros - para poder listá-los futuramente
     public static ArrayList<Livro> listarLivrosDAO() throws SQLException {
         ArrayList<Livro> lista = new ArrayList<>();
         String sql = "SELECT * FROM Livro";
@@ -63,6 +66,7 @@ public class LivroDAO {
         return lista; // Retorna a lista (ou vazia, ou cheia)
     }
 
+    // Retorna um livro depois de buscá-lo pelo código
     public static Livro buscarLivroPorCodigoDAO(int codigo) throws SQLException {
         String sql = "SELECT * FROM Livro WHERE idLivro = ?";
 
@@ -85,6 +89,7 @@ public class LivroDAO {
         return null; // Retorno silencioso
     }
 
+    // Retorna uma array list com todos os livros que no título apresentam o segmente de texto enviado pelo usuário
     public static ArrayList<Livro> buscarLivrosPorTituloDAO(String palavra) throws SQLException {
         ArrayList<Livro> lista = new ArrayList<>();
         String sql = "SELECT * FROM Livro WHERE nome LIKE ?";
@@ -110,6 +115,7 @@ public class LivroDAO {
         return lista;
     }
 
+    // Atualiza um livro específico, os disponíveis depois dele ter sido emprestado ou devolvido
     public static void atualizarEmprestados(Livro livro) throws SQLException {
         String sql = "UPDATE Livro SET emprestados = ? WHERE idLivro = ?";
 
@@ -121,6 +127,7 @@ public class LivroDAO {
         }
     }
 
+    // Remove um livro do banco de dados
     public static boolean removerLivroDAO(int codigo) throws SQLException {
         String sqlLivro = "DELETE FROM Livro WHERE idLivro = ?";
 

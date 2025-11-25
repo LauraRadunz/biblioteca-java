@@ -9,6 +9,7 @@ import br.edu.ifpr.biblioteca.model.Funcionario;
 
 public class FuncionarioDAO {
 
+    // Verifica se o funcionário com o código enviado existe
     public static boolean verificarFuncionarioExistente(int idFuncionario) throws SQLException {
         String sql = "SELECT EXISTS (SELECT 1 FROM Funcionario WHERE idFuncionario = ?)";
         try (Connection con = ConnectionFactory.getConnection();
@@ -23,6 +24,7 @@ public class FuncionarioDAO {
         return false;
     }
 
+    // Cadastra um funcionário no banco de dados
     public static void cadastrarFuncionarioDAO(Funcionario f) throws SQLException {
         String sql = "INSERT INTO Funcionario (nome, salario) VALUES (?,?)";
         try (Connection con = ConnectionFactory.getConnection();
@@ -33,6 +35,7 @@ public class FuncionarioDAO {
         }
     }
 
+    // Cria um array list com os funcionários existentes - Para poder listá-los em outra função
     public static ArrayList<Funcionario> listarFuncionariosDAO() throws SQLException {
         ArrayList<Funcionario> lista = new ArrayList<>();
         String sql = "SELECT * FROM Funcionario";
@@ -51,6 +54,7 @@ public class FuncionarioDAO {
         return lista;
     }
 
+    // Retorna um funcionário depois de buscá-lo pelo código
     public static Funcionario buscarFuncionarioDAO(int codigo) throws SQLException {
         String sql = "SELECT * FROM Funcionario WHERE idFuncionario = ?";
         try (Connection con = ConnectionFactory.getConnection();
@@ -69,6 +73,7 @@ public class FuncionarioDAO {
         return null; 
     }
 
+    // Remove um funcionário do banco de dados pelo código do mesmo
     public static boolean removerFuncionarioDAO(int codigo) throws SQLException {
         String sql = "DELETE FROM Funcionario WHERE idFuncionario = ?";
         try (Connection con = ConnectionFactory.getConnection();

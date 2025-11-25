@@ -10,6 +10,7 @@ import br.edu.ifpr.biblioteca.model.dao.LivroDAO;
 
 public class EmprestimoController {
     
+    // Chama a função que insere um empréstimo no banco de dados, enviando os dados necessários
     public static void realizarEmprestimo(Emprestimo emprestimo) throws SQLException, IllegalArgumentException {
         if (emprestimo == null) {
             throw new IllegalArgumentException("Empréstimo não pode ser nulo!");
@@ -27,10 +28,12 @@ public class EmprestimoController {
         LivroDAO.atualizarEmprestados(livro); // Salva no banco
     }
 
+    // Chama a função que retorna uma lista de empréstimos
     public static ArrayList<Emprestimo> getListaDeEmprestimos() throws SQLException {
         return EmprestimoDAO.listarEmprestimos();
     }
 
+    // Chama a função que remove um empréstimo do banco de dados
     public static boolean removerEmprestimo(int idEmprestimo) throws SQLException {
         Emprestimo emp = EmprestimoDAO.buscarPorIdDAO(idEmprestimo);
         if (emp == null) {
@@ -48,14 +51,17 @@ public class EmprestimoController {
         return sucesso;
     }
     
+    // Chama a função que busca e retorna um empréstimo por um código específico
     public static Emprestimo buscarEmprestimoPorId(int idEmprestimo) throws SQLException {
         return EmprestimoDAO.buscarPorIdDAO(idEmprestimo);
     }
     
+    // Chama a função que retorna uma lista de todos os empŕestimos em aberto de um cliente específico
     public static ArrayList<Emprestimo> buscarEmprestimosPorCliente(int idCliente) throws SQLException {
         return EmprestimoDAO.buscarPorClienteDAO(idCliente);
     }
 
+    // Função que realiza uma renovação de um empréstimo e atualiza os dados do mesmo 
     public static boolean renovarEmprestimo(int idEmprestimo) throws SQLException, Exception {
         final int LIMITE_RENOVACOES = 3;
 

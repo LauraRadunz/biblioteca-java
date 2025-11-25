@@ -38,7 +38,7 @@ public class ClienteDAO {
         }
     }
 
-    // Lista os clientes - pra mostrar na tabela na aba de clientes
+    // Retorna um array list dos clientes do banco de dados - Para poder listá-los em outra função
     public static ArrayList<Cliente> listarClientesDAO() throws SQLException {
         ArrayList<Cliente> lista = new ArrayList<>();
         String sql = "SELECT * FROM Cliente";
@@ -59,7 +59,7 @@ public class ClienteDAO {
         return lista;
     }
 
-    // Busca um cliente pelo código
+    // Retorna um cliente pelo código
     public static Cliente buscarClienteDAO(int codigo) throws SQLException {
         String sql = "SELECT * FROM Cliente WHERE idCliente = ?";
 

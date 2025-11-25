@@ -11,6 +11,7 @@ import br.edu.ifpr.biblioteca.model.Livro;
 
 public class EmprestimoDAO {
 
+    // Verifica a existência de um empréstimo específico no banco de dados pelo código do mesmo
     public static boolean verificarEmprestimoExistente(int idEmprestimo) throws SQLException {
         String sql = "SELECT EXISTS (SELECT 1 FROM Emprestimo WHERE idEmprestimo = ?)";
         try (Connection con = ConnectionFactory.getConnection();
@@ -25,6 +26,7 @@ public class EmprestimoDAO {
         return false;
     }
 
+    // Insere um empréstimo no banco de dados
     public static Emprestimo inserirEmprestimo(Emprestimo emp) throws SQLException {
         String sql = "INSERT INTO Emprestimo (idCliente, idLivro, idFuncionario, dataEmprestimo, dataDevolucaoPrevista, devolvido, renovacoes) VALUES (?, ?, ?, ?, ?, ?, ?)";
 
@@ -51,6 +53,7 @@ public class EmprestimoDAO {
         }
     }
 
+    // Retorna uma array list com os empréstimos existentes no banco de dados - para listá-los futuramente
     public static ArrayList<Emprestimo> listarEmprestimos() throws SQLException {
         ArrayList<Emprestimo> lista = new ArrayList<>();
 
@@ -90,6 +93,7 @@ public class EmprestimoDAO {
         return lista;
     }
 
+    // Remove um empŕestimo do banco de dados
     public static boolean removerEmprestimoDAO(int idEmprestimo) throws SQLException {
         String sql = "DELETE FROM Emprestimo WHERE idEmprestimo = ?";
         try (Connection con = ConnectionFactory.getConnection();
@@ -100,6 +104,7 @@ public class EmprestimoDAO {
         }
     }
 
+    // Retorna um array list com os empréstimos em aberto de um cliente específico
     public static ArrayList<Emprestimo> buscarPorClienteDAO(int idCliente) throws SQLException {
         ArrayList<Emprestimo> lista = new ArrayList<>();
         String sql = "SELECT e.idEmprestimo, e.dataEmprestimo, e.dataDevolucaoPrevista, e.renovacoes, " +
@@ -141,6 +146,7 @@ public class EmprestimoDAO {
         return lista;
     }
 
+    // Retorna o empréstimo referente ao id enviado
     public static Emprestimo buscarPorIdDAO(int idEmprestimo) throws SQLException {
         String sql = "SELECT e.idEmprestimo, e.dataEmprestimo, e.dataDevolucaoPrevista, e.renovacoes, e.devolvido, " +
                 "       l.idLivro, l.nome AS nomeLivro, l.autor, l.ano, l.total, l.emprestados, " +
@@ -196,6 +202,7 @@ public class EmprestimoDAO {
         return null; // Não encontrou
     }
 
+    // Atualiza um empŕestimo específico no banco de dados, caso tenha renovado ou devolvido
     public static boolean atualizarEmprestimoDAO(Emprestimo emp) throws SQLException {
         String sql = "UPDATE Emprestimo SET dataDevolucaoPrevista = ?, renovacoes = ? WHERE idEmprestimo = ?";
 
