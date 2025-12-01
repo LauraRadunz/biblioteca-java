@@ -30,4 +30,12 @@ public class ClienteController {
         return ClienteDAO.removerClienteDAO(codigo);
     }
     
+
+    // Chama a função que atualiza um cliente no banco de dados
+    public static void atualizarCliente(Cliente c) throws SQLException, IllegalArgumentException {
+        if (c.getNome() == null || c.getNome().isEmpty()) {
+            throw new IllegalArgumentException("Nome não pode ser vazio");
+        }
+        ClienteDAO.atualizarClienteDAO(c);
+    }
 }

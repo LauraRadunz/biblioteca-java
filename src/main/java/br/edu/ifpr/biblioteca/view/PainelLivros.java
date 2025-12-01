@@ -11,7 +11,7 @@ import java.util.ArrayList;
 public class PainelLivros extends JPanel {
 
     // Componentes dessa aba
-    private JButton btnCadastrar, btnListarTudo, btnRemover, btnBuscarPorCodigo, btnBuscarPorTitulo;
+    private JButton btnCadastrar, btnListarTudo, btnRemover, btnBuscarPorCodigo, btnBuscarPorTitulo, btnEditar;
     private JTable tabela;
     private DefaultTableModel modeloTabela;
     
@@ -33,12 +33,14 @@ public class PainelLivros extends JPanel {
         btnRemover = new JButton("Remover Livro Selecionado");
         btnBuscarPorCodigo = new JButton("Buscar por Código");
         btnBuscarPorTitulo = new JButton("Buscar por Título");
+        btnEditar = new JButton("Editar Livro Selecionado");
 
         painelBotoes.add(btnCadastrar);
         painelBotoes.add(btnListarTudo);
         painelBotoes.add(btnRemover);
         painelBotoes.add(btnBuscarPorCodigo);
         painelBotoes.add(btnBuscarPorTitulo);
+        painelBotoes.add(btnEditar);
 
         // Tabela 
         String[] colunas = {"Código", "Nome", "Autor", "Ano", "Exemplares", "Emprestados", "Disponíveis"};
@@ -60,6 +62,7 @@ public class PainelLivros extends JPanel {
         btnRemover.addActionListener(e -> removerLivro());
         btnBuscarPorCodigo.addActionListener(e -> buscarLivroPorCodigo());
         btnBuscarPorTitulo.addActionListener(e -> buscarLivroPorTitulo());
+        btnEditar.addActionListener(e -> editarLivro());
         
         atualizarTabelaComListaCompleta(); 
     }
@@ -187,6 +190,53 @@ public class PainelLivros extends JPanel {
             }
         } catch (SQLException e) {
             JOptionPane.showMessageDialog(this, "Erro de banco de dados: " + e.getMessage(), "Erro de SQL", JOptionPane.ERROR_MESSAGE);
+        }
+    }
+
+    private void editarLivro() {
+        int linhaSelecionada = tabela.getSelectedRow();
+        if (linhaSelecionada == -1) {
+            JOptionPane.showMessageDialog(this, "Selecione um livro na tabela para editar.");
+            return;
+        }
+    
+        try {
+            // Pega os dados atuais da tabela
+            int id = Integer.parseInt(modeloTabela.getValueAt(linhaSelecionada, 0).toString());
+            String nomeAtual = modeloTabela.getValueAt(linhaSelecionada, 1).toString();
+            String autorAtual = modeloTabela.getValueAt(linhaSelecionada, 2).toString();
+            String anoAtual = modeloTabela.getValueAt(linhaSelecionada, 3).toString();
+            String totalAtual = modeloTabela.getValueAt(linhaSelecionada, 4).toString();
+
+            
+            // Pede os novos dados 
+            String novoNome = JOptionPane.showInputDialog(this, "Novo Título:", nomeAtual);
+            if (novoNome == null) return; // Cancelou
+    
+            String novoAutor = JOptionPane.showInputDialog(this, "Novo Autor:", autorAtual);
+            String novoAnoStr = JOptionPane.showInputDialog(this, "Novo Ano:", anoAtual);
+            String novoTotalStr = JOptionPane.showInputDialog(this, "Novo Total de Exemplares:", totalAtual);
+    
+            // Monta o objeto
+            Livro livro = new Livro();
+            livro.setCodigo(id); 
+            livro.setNome(novoNome);
+            livro.setAutor(novoAutor);
+            livro.setAno(Integer.parseInt(novoAnoStr));
+            livro.setExemplares(Integer.parseInt(novoTotalStr));
+            Livro antigo = LivroController.buscarLivroPorCodigo(id);
+            livro.setEmprestados(antigo.getEmprestados());
+    
+            // Atualiza
+            LivroController.atualizarLivro(livro);
+            
+            JOptionPane.showMessageDialog(this, "Livro atualizado com sucesso!");
+            atualizarTabelaComListaCompleta();
+            
+        } catch (NumberFormatException ex) {
+            JOptionPane.showMessageDialog(this, "Ano e Total devem ser números!");
+        } catch (Exception ex) {
+            JOptionPane.showMessageDialog(this, "Erro ao atualizar: " + ex.getMessage());
         }
     }
 }

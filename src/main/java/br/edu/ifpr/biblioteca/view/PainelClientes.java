@@ -13,7 +13,7 @@ import java.util.ArrayList;
 public class PainelClientes extends JPanel {
 
     // Componentes dessa aba
-    private JButton btnCadastrar, btnListar, btnRemover, btnBuscarDetalhes; //Pra criar os botões dessa aba
+    private JButton btnCadastrar, btnListar, btnRemover, btnBuscarDetalhes, btnEditar; //Pra criar os botões dessa aba
     private JTable tabela; // Tabela de Clientes
     private DefaultTableModel modeloTabela;
 
@@ -26,12 +26,14 @@ public class PainelClientes extends JPanel {
         btnListar = new JButton("Listar/Atualizar Clientes");
         btnRemover = new JButton("Remover Cliente Selecionado");
         btnBuscarDetalhes = new JButton("Buscar Detalhes (com Empréstimos)");
+        btnEditar = new JButton("Editar cliente selecionado");
 
         // Adiciona os botões criados no painel
         painelBotoes.add(btnCadastrar);
         painelBotoes.add(btnListar);
         painelBotoes.add(btnRemover);
         painelBotoes.add(btnBuscarDetalhes); 
+        painelBotoes.add(btnEditar);
 
         String[] colunas = {"Registro", "Nome", "Telefone", "CPF"}; // Colunas da tabela
         modeloTabela = new DefaultTableModel(colunas, 0) {
@@ -47,6 +49,7 @@ public class PainelClientes extends JPanel {
         btnCadastrar.addActionListener(e -> cadastrarCliente());
         btnRemover.addActionListener(e -> removerCliente());
         btnBuscarDetalhes.addActionListener(e -> buscarClienteDetalhes()); 
+        btnEditar.addActionListener(e -> editarCliente());
         
         atualizarTabela(); 
     }
@@ -154,6 +157,41 @@ public class PainelClientes extends JPanel {
             JOptionPane.showMessageDialog(this, "O registro deve ser um número.", "Erro de Formato", JOptionPane.ERROR_MESSAGE);
         } catch (SQLException e) {
             JOptionPane.showMessageDialog(this, "Erro de banco de dados: " + e.getMessage(), "Erro de SQL", JOptionPane.ERROR_MESSAGE);
+        }
+    }
+
+    private void editarCliente() {
+        int linha = tabela.getSelectedRow();
+        if (linha == -1) {
+            JOptionPane.showMessageDialog(this, "Selecione um cliente para editar.");
+            return;
+        }
+    
+        try {
+            int id = Integer.parseInt(modeloTabela.getValueAt(linha, 0).toString());
+            String nomeAtual = modeloTabela.getValueAt(linha, 1).toString();
+            String telAtual = modeloTabela.getValueAt(linha, 2).toString();
+            String cpfAtual = modeloTabela.getValueAt(linha, 3).toString();
+    
+            String novoNome = JOptionPane.showInputDialog(this, "Nome:", nomeAtual);
+            if(novoNome == null) return;
+            
+            String novoTel = JOptionPane.showInputDialog(this, "Telefone:", telAtual);
+            String novoCpf = JOptionPane.showInputDialog(this, "CPF:", cpfAtual);
+    
+            Cliente c = new Cliente();
+            c.setRegistro(id);
+            c.setNome(novoNome);
+            c.setTelefone(novoTel);
+            c.setCpf(novoCpf);
+    
+            ClienteController.atualizarCliente(c);
+            JOptionPane.showMessageDialog(this, "Cliente atualizado!");
+
+            atualizarTabela();
+
+        } catch (Exception ex) {
+            JOptionPane.showMessageDialog(this, "Erro: " + ex.getMessage());
         }
     }
 }

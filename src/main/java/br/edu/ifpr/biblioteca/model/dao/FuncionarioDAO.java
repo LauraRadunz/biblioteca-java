@@ -83,4 +83,16 @@ public class FuncionarioDAO {
             return linhasAfetadas > 0;
         }
     }
+
+    // Atualiza um funcionário no banco de dados
+    public static void atualizarFuncionarioDAO(Funcionario f) throws SQLException {
+        String sql = "UPDATE Funcionario SET nome = ?, salario = ? WHERE idFuncionario = ?";
+        try (Connection con = ConnectionFactory.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+            ps.setString(1, f.getNome());
+            ps.setFloat(2, f.getSalario());
+            ps.setInt(3, f.getCodigo());
+            ps.executeUpdate();
+        }
+    }
 }

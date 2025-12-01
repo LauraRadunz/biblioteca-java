@@ -139,4 +139,21 @@ public class LivroDAO {
             return linhasAfetadas > 0;
         }
     }
+
+    // Atualiza um livro 
+    public static void atualizarLivroDAO(Livro livro) throws SQLException {
+        String sql = "UPDATE Livro SET nome = ?, autor = ?, ano = ?, total = ? WHERE idLivro = ?";
+
+        try (Connection con = ConnectionFactory.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+            
+            ps.setString(1, livro.getNome());
+            ps.setString(2, livro.getAutor());
+            ps.setInt(3, livro.getAno());
+            ps.setInt(4, livro.getExemplares());
+            ps.setInt(5, livro.getCodigo()); 
+
+            ps.executeUpdate();
+        }
+    }
 }

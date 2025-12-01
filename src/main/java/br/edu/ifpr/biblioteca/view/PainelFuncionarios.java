@@ -11,7 +11,7 @@ import java.util.ArrayList;
 public class PainelFuncionarios extends JPanel {
 
     // Componentes dessa aba
-    private JButton btnCadastrar, btnListar, btnRemover, btnBuscarPorCodigo; 
+    private JButton btnCadastrar, btnListar, btnRemover, btnBuscarPorCodigo, btnEditar; 
     private JTable tabela;
     private DefaultTableModel modeloTabela;
 
@@ -25,11 +25,13 @@ public class PainelFuncionarios extends JPanel {
         btnListar = new JButton("Listar/Atualizar Funcionários");
         btnRemover = new JButton("Remover Funcionário Selecionado");
         btnBuscarPorCodigo = new JButton("Buscar por Código"); 
+        btnEditar = new JButton("Editar funcionário selecionado");
 
         painelBotoes.add(btnCadastrar);
         painelBotoes.add(btnListar);
         painelBotoes.add(btnRemover);
         painelBotoes.add(btnBuscarPorCodigo); 
+        painelBotoes.add(btnEditar);
 
         // Tabela
         String[] colunas = { "Código", "Nome", "Salário" };
@@ -49,6 +51,7 @@ public class PainelFuncionarios extends JPanel {
         btnCadastrar.addActionListener(e -> cadastrarFuncionario());
         btnRemover.addActionListener(e -> removerFuncionario());
         btnBuscarPorCodigo.addActionListener(e -> buscarFuncionario()); 
+        btnEditar.addActionListener(e -> editarFuncionario());
 
         atualizarTabela(); 
     }
@@ -147,6 +150,35 @@ public class PainelFuncionarios extends JPanel {
         } catch (SQLException e) {
             JOptionPane.showMessageDialog(this, "Erro de banco de dados: " + e.getMessage(), "Erro de SQL",
                     JOptionPane.ERROR_MESSAGE);
+        }
+    }
+
+    private void editarFuncionario() {
+        int linha = tabela.getSelectedRow();
+        if (linha == -1) {
+            JOptionPane.showMessageDialog(this, "Selecione um funcionário.");
+            return;
+        }
+    
+        try {
+            int id = Integer.parseInt(modeloTabela.getValueAt(linha, 0).toString());
+            String nomeAtual = modeloTabela.getValueAt(linha, 1).toString();
+            String salarioStr = JOptionPane.showInputDialog(this, "Novo Salário:", "0.0");
+            String novoNome = JOptionPane.showInputDialog(this, "Novo Nome:", nomeAtual);
+            
+            if(novoNome == null) return;
+    
+            Funcionario f = new Funcionario();
+            f.setCodigo(id);
+            f.setNome(novoNome);
+            f.setSalario(Float.parseFloat(salarioStr));
+    
+            FuncionarioController.atualizarFuncionario(f);
+            JOptionPane.showMessageDialog(this, "Funcionário atualizado!");
+            atualizarTabela();    
+
+        } catch (Exception ex) {
+            JOptionPane.showMessageDialog(this, "Erro: " + ex.getMessage());
         }
     }
 }

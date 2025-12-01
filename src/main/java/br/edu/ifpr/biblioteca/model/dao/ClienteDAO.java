@@ -92,4 +92,19 @@ public class ClienteDAO {
         }
     }
 
+
+    // Atualiza um cliente no banco de dados
+    public static void atualizarClienteDAO(Cliente c) throws SQLException {
+        String sql = "UPDATE Cliente SET nome = ?, telefone = ?, cpf = ? WHERE idCliente = ?";
+
+        try (Connection con = ConnectionFactory.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+            ps.setString(1, c.getNome());
+            ps.setString(2, c.getTelefone());
+            ps.setString(3, c.getCpf());
+            ps.setInt(4, c.getRegistro()); // ID no Where
+
+            ps.executeUpdate();
+        }
+    }
 }

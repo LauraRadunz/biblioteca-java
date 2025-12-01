@@ -34,4 +34,15 @@ public class LivroController {
     public static ArrayList<Livro> buscarLivrosPorTitulo(String palavra) throws SQLException {
         return LivroDAO.buscarLivrosPorTituloDAO(palavra);
     }
+
+    // Valida e chama o DAO para atualizar
+    public static void atualizarLivro(Livro livro) throws SQLException, IllegalArgumentException {
+        if(livro.getNome() == null || livro.getNome().isEmpty()){
+            throw new IllegalArgumentException("Nome não pode ser vazio");
+        }
+        if(livro.getExemplares() < livro.getEmprestados()) {
+            throw new IllegalArgumentException("O total de exemplares não pode ser menor que o número de livros já emprestados!");
+        }
+        LivroDAO.atualizarLivroDAO(livro);
+    }
 }

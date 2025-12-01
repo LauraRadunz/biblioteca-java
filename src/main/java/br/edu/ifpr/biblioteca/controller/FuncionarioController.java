@@ -28,4 +28,12 @@ public class FuncionarioController {
     public static boolean removerFuncionario(int codigo) throws SQLException {
         return FuncionarioDAO.removerFuncionarioDAO(codigo);
     }
+
+    // Chama a função que atualiza um funcionário no banco de dados
+    public static void atualizarFuncionario(Funcionario f) throws SQLException {
+        if (f.getNome() == null || f.getNome().isEmpty()) {
+            throw new IllegalArgumentException("Nome inválido");
+        }
+        FuncionarioDAO.atualizarFuncionarioDAO(f);
+    }
 }
