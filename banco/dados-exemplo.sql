@@ -1,3 +1,6 @@
+-- Livros de exemplo para testar o sistema
+USE biblioteca;
+
 INSERT INTO Livro(nome, ano, autor, total, emprestados) VALUES('Percy Jackson e o Ladrão de Raios', 2005, 'Rick Riordan', 12, 0);
 INSERT INTO Livro(nome, ano, autor, total, emprestados) VALUES('Percy Jackson e o Mar de Monstros', 2006, 'Rick Riordan', 10, 0);
 INSERT INTO Livro(nome, ano, autor, total, emprestados) VALUES('Percy Jackson e a Maldição do Titã', 2007, 'Rick Riordan', 8, 0);

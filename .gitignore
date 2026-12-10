@@ -1,0 +1,12 @@
+# Arquivos gerados pelo Maven/javac
+target/
+*.class
+
+# Editor e sistema
+.vscode/
+.idea/
+*.iml
+.DS_Store
+
+# Variáveis de ambiente
+.env
